@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Raizza ✦ World</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Nunito:wght@400;600;700;800&family=Pacifico&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #0A0a1a;
+    --bg2: #0f0f2a;
+    --card: rgba(255,255,255,0.04);
+    --border: rgba(255,180,255,0.18);
+    --text: #f0e6ff;
+    --sub: #c0a8e0;
+    --accent: #ff7ef5;
+    --accent2: #7ef5ff;
+    --accent3: #ffe07e;
+    --glow: rgba(255,126,245,0.35);
+    --glow2: rgba(126,245,255,0.25);
+    --nav-bg: rgba(10,10,26,0.85);
+  }
+  [data-theme="light"] {
+    --bg: #fdf0ff;
+    --bg2: #f5e0ff;
+    --card: rgba(255,255,255,0.65);
+    --border: rgba(200,100,220,0.25);
+    --text: #2a0a3a;
+    --sub: #7a4a9a;
+    --accent: #c030d0;
+    --accent2: #00b4cc;
+    --accent3: #e09000;
+    --glow: rgba(200,50,220,0.18);
+    --glow2: rgba(0,180,200,0.15);
+    --nav-bg: rgba(253,240,255,0.9);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+    transition: background 0.4s, color 0.4s;
+  }
+
+  /* === STAR BG === */
+  .stars {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background: radial-gradient(ellipse at 20% 30%, var(--glow) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 70%, var(--glow2) 0%, transparent 60%);
+  }
+  .stars::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image:
+      radial-gradient(1px 1px at 15% 20%, var(--accent) 0%, transparent 100%),
+      radial-gradient(1px 1px at 40% 60%, var(--accent2) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 70% 15%, var(--accent3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 85% 80%, var(--accent) 0%, transparent 100%),
+      radial-gradient(1px 1px at 55% 40%, white 0%, transparent 100%),
+      radial-gradient(1px 1px at 25% 75%, white 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 90% 35%, var(--accent2) 0%, transparent 100%),
+      radial-gradient(1px 1px at 10% 55%, var(--accent3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 60% 85%, white 0%, transparent 100%),
+      radial-gradient(1px 1px at 45% 10%, var(--accent) 0%, transparent 100%);
+    animation: twinkle 4s ease-in-out infinite alternate;
+  }
+  @keyframes twinkle {
+    0% { opacity: 0.6; }
+    100% { opacity: 1; }
+  }
+
+  /* === NAV === */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: var(--nav-bg);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0.8rem 2rem;
+    transition: background 0.4s;
+  }
+  .nav-logo {
+    font-family: 'Pacifico', cursive;
+    font-size: 1.4rem;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 0 8px var(--accent));
+  }
+  .nav-links { display: flex; gap: 1.4rem; align-items: center; }
+  .nav-links a {
+    color: var(--sub);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.92rem;
+    letter-spacing: 0.05em;
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    transition: all 0.25s;
+    border: 1px solid transparent;
+  }
+  .nav-links a:hover, .nav-links a.active {
+    color: var(--accent);
+    border-color: var(--accent);
+    background: var(--glow);
+    box-shadow: 0 0 12px var(--glow);
+  }
+  .theme-btn {
+    background: none; border: 2px solid var(--accent);
+    color: var(--accent); border-radius: 50%; width: 38px; height: 38px;
+    cursor: pointer; font-size: 1.1rem;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.3s;
+    box-shadow: 0 0 10px var(--glow);
+  }
+  .theme-btn:hover {
+    background: var(--accent); color: var(--bg);
+    box-shadow: 0 0 22px var(--accent);
+    transform: rotate(30deg) scale(1.1);
+  }
+
+  /* === HERO === */
+  .hero {
+    position: relative; z-index: 1;
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+    padding: 6rem 1.5rem 5rem;
+  }
+  .pfp-ring {
+    position: relative;
+    width: 160px; height: 160px;
+    margin: 0 auto 1.8rem;
+    animation: float 3.5s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-14px); }
+  }
+  .pfp-ring::before {
+    content: '';
+    position: absolute; inset: -6px;
+    border-radius: 50%;
+    background: conic-gradient(var(--accent), var(--accent2), var(--accent3), var(--accent));
+    animation: spin 4s linear infinite;
+    z-index: -1;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .pfp-ring img {
+    width: 100%; height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    border: 4px solid var(--bg);
+  }
+  .pfp-ring .pfp-placeholder {
+    width: 100%; height: 100%;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 3.5rem;
+    border: 4px solid var(--bg);
+  }
+  .badge {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 0.3rem 1rem;
+    font-size: 0.8rem;
+    color: var(--accent2);
+    letter-spacing: 0.08em;
+    margin-bottom: 1rem;
+    animation: fadeUp 0.8s ease both;
+  }
+  .hero-name {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(2.5rem, 8vw, 5rem);
+    font-weight: 900;
+    line-height: 1;
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 50%, var(--accent3) 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 0 20px var(--glow));
+    animation: fadeUp 0.9s 0.1s ease both;
+    margin-bottom: 0.4rem;
+  }
+  .hero-alias {
+    font-family: 'Pacifico', cursive;
+    font-size: 1.1rem;
+    color: var(--accent3);
+    margin-bottom: 1.2rem;
+    animation: fadeUp 0.9s 0.2s ease both;
+  }
+  .hero-sub {
+    color: var(--sub);
+    font-size: 1rem;
+    max-width: 480px;
+    line-height: 1.7;
+    animation: fadeUp 0.9s 0.3s ease both;
+    margin-bottom: 2rem;
+  }
+  .hero-tags {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem;
+    animation: fadeUp 0.9s 0.4s ease both;
+    margin-bottom: 2rem;
+  }
+  .tag {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 0.35rem 1rem;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--accent);
+    transition: all 0.25s;
+  }
+  .tag:hover {
+    background: var(--glow);
+    border-color: var(--accent);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px var(--glow);
+  }
+  .hero-btns {
+    display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;
+    animation: fadeUp 0.9s 0.5s ease both;
+  }
+  .btn {
+    padding: 0.7rem 1.8rem;
+    border-radius: 30px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: all 0.3s;
+    cursor: pointer;
+    border: none;
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    letter-spacing: 0.04em;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: var(--bg);
+    box-shadow: 0 4px 20px var(--glow);
+  }
+  .btn-primary:hover {
+    transform: translateY(-3px) scale(1.04);
+    box-shadow: 0 8px 30px var(--glow);
+  }
+  .btn-outline {
+    background: transparent;
+    color: var(--accent);
+    border: 2px solid var(--accent);
+    box-shadow: 0 0 12px var(--glow);
+  }
+  .btn-outline:hover {
+    background: var(--glow);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 24px var(--glow);
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* === SECTION === */
+  section {
+    position: relative; z-index: 1;
+    padding: 4rem 1.5rem;
+    max-width: 900px; margin: 0 auto;
+  }
+  .section-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: var(--accent);
+    text-align: center;
+    margin-bottom: 0.4rem;
+    letter-spacing: 0.08em;
+    filter: drop-shadow(0 0 8px var(--glow));
+  }
+  .section-sub {
+    text-align: center;
+    color: var(--sub);
+    margin-bottom: 2.5rem;
+    font-size: 0.9rem;
+  }
+  .divider {
+    display: flex; align-items: center; justify-content: center;
+    gap: 0.6rem; margin-bottom: 2.5rem;
+  }
+  .divider span {
+    display: block; height: 2px; width: 60px;
+    background: linear-gradient(90deg, transparent, var(--accent));
+    border-radius: 2px;
+  }
+  .divider span:last-child {
+    background: linear-gradient(90deg, var(--accent), transparent);
+  }
+  .divider .dot {
+    width: 8px; height: 8px; background: var(--accent);
+    border-radius: 50%; display: block;
+    box-shadow: 0 0 8px var(--accent);
+  }
+
+  /* === CARDS === */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.4rem;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 1.8rem 1.5rem;
+    backdrop-filter: blur(10px);
+    transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+  }
+  .card:hover {
+    transform: translateY(-6px) scale(1.02);
+    border-color: var(--accent);
+    box-shadow: 0 12px 36px var(--glow);
+  }
+  .card-icon { font-size: 2.2rem; margin-bottom: 0.8rem; }
+  .card-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.06em;
+  }
+  .card-text { font-size: 0.9rem; color: var(--sub); line-height: 1.7; }
+
+  /* === ABOUT PANEL === */
+  .about-panel {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 2.5rem 2rem;
+    backdrop-filter: blur(12px);
+    transition: all 0.3s;
+    position: relative; overflow: hidden;
+  }
+  .about-panel::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2), var(--accent3));
+  }
+  .about-text {
+    font-size: 1rem; line-height: 1.85;
+    color: var(--text);
+  }
+  .about-text p { margin-bottom: 1rem; }
+  .about-text p:last-child { margin-bottom: 0; }
+  .highlight {
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .highlight2 { color: var(--accent2); font-weight: 700; }
+  .highlight3 { color: var(--accent3); font-weight: 700; }
+
+  /* === STATS ROW === */
+  .stats {
+    display: flex; flex-wrap: wrap;
+    gap: 1rem; justify-content: center;
+    margin: 2.5rem 0;
+  }
+  .stat-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.2rem 2rem;
+    text-align: center;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s;
+    min-width: 130px;
+  }
+  .stat-box:hover {
+    border-color: var(--accent2);
+    box-shadow: 0 6px 20px var(--glow2);
+    transform: translateY(-4px);
+  }
+  .stat-num {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .stat-label { font-size: 0.78rem; color: var(--sub); margin-top: 0.2rem; font-weight: 700; letter-spacing: 0.05em; }
+
+  /* === BEAR WALK === */
+  .bear-track {
+    position: fixed; bottom: 0; left: 0; width: 100%; z-index: 50;
+    pointer-events: none; height: 80px;
+    overflow: hidden;
+  }
+  .ground-line {
+    position: absolute; bottom: 18px; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent), var(--accent2), var(--accent3), var(--accent), transparent);
+    opacity: 0.4;
+  }
+  .bear {
+    position: absolute; bottom: 20px;
+    animation: bearWalk 18s linear infinite;
+    font-size: 2rem;
+    filter: drop-shadow(0 0 8px var(--accent));
+  }
+  @keyframes bearWalk {
+    0%   { left: -60px; transform: scaleX(1); }
+    49%  { left: calc(100% + 60px); transform: scaleX(1); }
+    50%  { left: calc(100% + 60px); transform: scaleX(-1); }
+    99%  { left: -60px; transform: scaleX(-1); }
+    100% { left: -60px; transform: scaleX(1); }
+  }
+  .bear-shadow {
+    position: absolute; bottom: 16px;
+    width: 30px; height: 8px;
+    background: radial-gradient(ellipse, rgba(255,126,245,0.4), transparent);
+    border-radius: 50%;
+    animation: shadowWalk 18s linear infinite;
+  }
+  @keyframes shadowWalk {
+    0%   { left: -50px; }
+    49%  { left: calc(100% + 50px); }
+    50%  { left: calc(100% + 50px); }
+    100% { left: -50px; }
+  }
+  /* Bounce the bear up/down while walking */
+  .bear-inner {
+    display: inline-block;
+    animation: bearBounce 0.4s ease-in-out infinite alternate;
+  }
+  @keyframes bearBounce {
+    from { transform: translateY(0); }
+    to   { transform: translateY(-6px); }
+  }
+
+  /* === FOOTER === */
+  footer {
+    position: relative; z-index: 1;
+    text-align: center;
+    padding: 2rem 1.5rem 5rem;
+    color: var(--sub);
+    font-size: 0.82rem;
+  }
+  footer span { color: var(--accent); }
+
+  /* === SCROLL REVEAL === */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* === MOBILE === */
+  @media (max-width: 600px) {
+    nav { padding: 0.7rem 1rem; }
+    .nav-links { gap: 0.6rem; }
+    .nav-links a { font-size: 0.78rem; padding: 0.25rem 0.6rem; }
+    section { padding: 3rem 1rem; }
+    .hero { padding: 5rem 1rem 3rem; }
+    .about-panel { padding: 1.5rem 1.2rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="stars"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">✦ Raizza</div>
+  <div class="nav-links">
+    <a href="index.html" class="active">Home</a>
+    <a href="aboutme.html">About</a>
+    <a href="struggle.html">Journey</a>
+    <button class="theme-btn" onclick="toggleTheme()" id="themeBtn" title="Toggle theme">🌙</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="badge">✦ Philadelphia, PA &nbsp;|&nbsp; 8th Grade</div>
+
+  <div class="pfp-ring">
+    <img src="raizza.png" alt="Raizza" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+    <div class="pfp-placeholder" style="display:none;">🌸</div>
+  </div>
+
+  <h1 class="hero-name">RAIZZA</h1>
+  <div class="hero-alias">aka ItsmeruiYea · Ate_Rai ✨</div>
+
+  <p class="hero-sub">
+    A creative 8th grader from Philly — game dev, content creator, artist, and a girl who turned her struggles into strength. 🌸
+  </p>
+
+  <div class="hero-tags">
+    <span class="tag">🎮 Roblox Dev</span>
+    <span class="tag">🎥 YouTuber</span>
+    <span class="tag">🎨 Artist</span>
+    <span class="tag">✨ Survivor</span>
+    <span class="tag">💪 Strong</span>
+    <span class="tag">🌸 Philly Girl</span>
+  </div>
+
+  <div class="hero-btns">
+    <a href="aboutme.html" class="btn btn-primary">✦ About Me</a>
+    <a href="struggle.html" class="btn btn-outline">🌱 My Journey</a>
+  </div>
+</div>
+
+<!-- STATS -->
+<section class="reveal">
+  <div class="section-title">Quick Stats</div>
+  <p class="section-sub">a snapshot of who i am 🌟</p>
+  <div class="divider"><span></span><span class="dot"></span><span></span></div>
+  <div class="stats">
+    <div class="stat-box">
+      <div class="stat-num">8th</div>
+      <div class="stat-label">Grade</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num">PHL</div>
+      <div class="stat-label">Hometown</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num">2</div>
+      <div class="stat-label">Platforms</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num">∞</div>
+      <div class="stat-label">Creativity</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT MINI -->
+<section class="reveal">
+  <div class="section-title">The Gist</div>
+  <p class="section-sub">a lil intro to my world 🌍</p>
+  <div class="divider"><span></span><span class="dot"></span><span></span></div>
+  <div class="about-panel">
+    <div class="about-text">
+      <p>Hey! I'm <span class="highlight">Raizza</span> — a creative soul from <span class="highlight2">Philadelphia</span> who loves making stuff online. You might know me on Roblox as <span class="highlight3">ItsmeruiYea</span> or on YouTube as <span class="highlight">Lazy_Rai</span>. 🎮✨</p>
+      <p>I make videos about trolling, horror, animation, and art — it's my little corner of the internet where I get to be 100% myself. I'm also a small Roblox game developer still growing my skills!</p>
+      <p>Life hasn't always been easy, but every single challenge made me <span class="highlight2">stronger and wiser</span>. I'm proud of how far I've come, and I'm just getting started. 🌸</p>
+    </div>
+  </div>
+</section>
+
+<!-- INTEREST CARDS -->
+<section class="reveal">
+  <div class="section-title">What I Do</div>
+  <p class="section-sub">my passions & creative outlets 💖</p>
+  <div class="divider"><span></span><span class="dot"></span><span></span></div>
+  <div class="cards-grid">
+    <div class="card">
+      <div class="card-icon">🎮</div>
+      <div class="card-title">Game Dev</div>
+      <div class="card-text">Building worlds on Roblox as ItsmeruiYea — small dev with big dreams!</div>
+    </div>
+    <div class="card">
+      <div class="card-icon">🎥</div>
+      <div class="card-title">YouTube</div>
+      <div class="card-text">Creating trolling, horror, animation, and art videos on Lazy_Rai. Each video = hours of passion.</div>
+    </div>
+    <div class="card">
+      <div class="card-icon">🎨</div>
+      <div class="card-title">Art & Animate</div>
+      <div class="card-text">Drawing, animating, and making things look beautiful — it's my therapy and my joy.</div>
+    </div>
+    <div class="card">
+      <div class="card-icon">💬</div>
+      <div class="card-title">Connect</div>
+      <div class="card-text">Hanging out and chatting with friends who get me. Real ones only! 💖</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Made with <span>💖</span> for Raizza &nbsp;·&nbsp; Philadelphia, PA &nbsp;·&nbsp; <span>✦ Stay shining ✦</span>
+</footer>
+
+<!-- BEAR WALK -->
+<div class="bear-track">
+  <div class="ground-line"></div>
+  <div class="bear-shadow"></div>
+  <div class="bear"><span class="bear-inner">🐻</span></div>
+</div>
+
+<script>
+  // Theme toggle
+  function toggleTheme() {
+    const html = document.documentElement;
+    const btn = document.getElementById('themeBtn');
+    const isDark = html.getAttribute('data-theme') === 'dark';
+    html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+    btn.textContent = isDark ? '🌙' : '☀️';
+    localStorage.setItem('theme', isDark ? 'light' : 'dark');
+  }
+  // Load saved theme
+  const saved = localStorage.getItem('theme') || 'dark';
+  document.documentElement.setAttribute('data-theme', saved);
+  document.getElementById('themeBtn').textContent = saved === 'dark' ? '☀️' : '🌙';
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  reveals.forEach(r => observer.observe(r));
+</script>
+</body>
+</html>

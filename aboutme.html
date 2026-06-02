@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>About Me ✦ Raizza</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Nunito:wght@400;600;700;800&family=Pacifico&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg:#0a0a1a; --bg2:#0f0f2a; --card:rgba(255,255,255,0.04);
+    --border:rgba(255,180,255,0.18); --text:#f0e6ff; --sub:#c0a8e0;
+    --accent:#ff7ef5; --accent2:#7ef5ff; --accent3:#ffe07e;
+    --glow:rgba(255,126,245,0.35); --glow2:rgba(126,245,255,0.25);
+    --nav-bg:rgba(10,10,26,0.85);
+  }
+  [data-theme="light"] {
+    --bg:#fdf0ff; --bg2:#f5e0ff; --card:rgba(255,255,255,0.65);
+    --border:rgba(200,100,220,0.25); --text:#2a0a3a; --sub:#7a4a9a;
+    --accent:#c030d0; --accent2:#00b4cc; --accent3:#e09000;
+    --glow:rgba(200,50,220,0.18); --glow2:rgba(0,180,200,0.15);
+    --nav-bg:rgba(253,240,255,0.9);
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;transition:background 0.4s,color 0.4s;}
+  .stars{position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:radial-gradient(ellipse at 20% 30%,var(--glow) 0%,transparent 60%),
+               radial-gradient(ellipse at 80% 70%,var(--glow2) 0%,transparent 60%);}
+  .stars::before{content:'';position:absolute;inset:0;
+    background-image:
+      radial-gradient(1px 1px at 10% 25%,var(--accent) 0%,transparent 100%),
+      radial-gradient(1px 1px at 35% 65%,var(--accent2) 0%,transparent 100%),
+      radial-gradient(1.5px 1.5px at 65% 10%,var(--accent3) 0%,transparent 100%),
+      radial-gradient(1px 1px at 80% 85%,var(--accent) 0%,transparent 100%),
+      radial-gradient(1px 1px at 50% 45%,white 0%,transparent 100%),
+      radial-gradient(1px 1px at 20% 80%,white 0%,transparent 100%),
+      radial-gradient(1.5px 1.5px at 92% 30%,var(--accent2) 0%,transparent 100%),
+      radial-gradient(1px 1px at 5% 60%,var(--accent3) 0%,transparent 100%);
+    animation:twinkle 4s ease-in-out infinite alternate;}
+  @keyframes twinkle{0%{opacity:0.6}100%{opacity:1}}
+
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;background:var(--nav-bg);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0.8rem 2rem;transition:background 0.4s;}
+  .nav-logo{font-family:'Pacifico',cursive;font-size:1.4rem;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;filter:drop-shadow(0 0 8px var(--accent));}
+  .nav-links{display:flex;gap:1.4rem;align-items:center;}
+  .nav-links a{color:var(--sub);text-decoration:none;font-weight:700;font-size:0.92rem;letter-spacing:0.05em;padding:0.3rem 0.8rem;border-radius:20px;transition:all 0.25s;border:1px solid transparent;}
+  .nav-links a:hover,.nav-links a.active{color:var(--accent);border-color:var(--accent);background:var(--glow);box-shadow:0 0 12px var(--glow);}
+  .theme-btn{background:none;border:2px solid var(--accent);color:var(--accent);border-radius:50%;width:38px;height:38px;cursor:pointer;font-size:1.1rem;display:flex;align-items:center;justify-content:center;transition:all 0.3s;box-shadow:0 0 10px var(--glow);}
+  .theme-btn:hover{background:var(--accent);color:var(--bg);box-shadow:0 0 22px var(--accent);transform:rotate(30deg) scale(1.1);}
+
+  /* PAGE HEADER */
+  .page-header{position:relative;z-index:1;padding:7rem 1.5rem 3rem;text-align:center;}
+  .page-tag{display:inline-flex;align-items:center;gap:0.4rem;background:var(--card);border:1px solid var(--border);border-radius:20px;padding:0.3rem 1rem;font-size:0.8rem;color:var(--accent2);letter-spacing:0.08em;margin-bottom:1rem;}
+  .page-title{font-family:'Orbitron',sans-serif;font-size:clamp(2rem,7vw,4rem);font-weight:900;background:linear-gradient(135deg,var(--accent) 0%,var(--accent2) 60%,var(--accent3) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;filter:drop-shadow(0 0 16px var(--glow));margin-bottom:0.5rem;}
+  .page-desc{color:var(--sub);max-width:500px;margin:0 auto;line-height:1.7;font-size:0.95rem;}
+
+  main{position:relative;z-index:1;max-width:860px;margin:0 auto;padding:0 1.5rem 6rem;}
+
+  .section-title{font-family:'Orbitron',sans-serif;font-size:1.2rem;font-weight:900;color:var(--accent);margin-bottom:0.4rem;letter-spacing:0.07em;filter:drop-shadow(0 0 6px var(--glow));}
+  .divider{display:flex;align-items:center;gap:0.6rem;margin-bottom:2rem;}
+  .divider span{display:block;height:2px;width:50px;background:linear-gradient(90deg,transparent,var(--accent));border-radius:2px;}
+  .divider span:last-child{background:linear-gradient(90deg,var(--accent),transparent);}
+  .divider .dot{width:7px;height:7px;background:var(--accent);border-radius:50%;display:block;box-shadow:0 0 8px var(--accent);}
+
+  .panel{background:var(--card);border:1px solid var(--border);border-radius:22px;padding:2rem 1.8rem;backdrop-filter:blur(10px);margin-bottom:1.8rem;position:relative;overflow:hidden;transition:all 0.3s;}
+  .panel::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent2),var(--accent3));}
+  .panel:hover{border-color:var(--accent);box-shadow:0 8px 32px var(--glow);transform:translateY(-3px);}
+
+  /* PROFILE CARD */
+  .profile-card{display:flex;gap:2rem;align-items:flex-start;flex-wrap:wrap;}
+  .profile-img-wrap{flex-shrink:0;position:relative;}
+  .profile-ring{width:120px;height:120px;position:relative;}
+  .profile-ring::before{content:'';position:absolute;inset:-5px;border-radius:50%;background:conic-gradient(var(--accent),var(--accent2),var(--accent3),var(--accent));animation:spin 4s linear infinite;z-index:-1;}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .profile-ring img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:4px solid var(--bg);}
+  .profile-ring .placeholder{width:100%;height:100%;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-size:2.5rem;border:4px solid var(--bg);}
+  .profile-info{flex:1;min-width:200px;}
+  .profile-name{font-family:'Pacifico',cursive;font-size:1.8rem;color:var(--accent);margin-bottom:0.2rem;}
+  .profile-aliases{font-size:0.82rem;color:var(--accent3);margin-bottom:0.8rem;font-weight:700;}
+  .profile-loc{font-size:0.88rem;color:var(--sub);margin-bottom:1rem;display:flex;align-items:center;gap:0.3rem;}
+  .profile-bio{font-size:0.92rem;color:var(--text);line-height:1.7;}
+
+  /* TAGS */
+  .tag-row{display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:1rem;}
+  .tag{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:0.28rem 0.9rem;font-size:0.8rem;font-weight:700;color:var(--accent);transition:all 0.25s;}
+  .tag:hover{background:var(--glow);border-color:var(--accent);transform:translateY(-2px);box-shadow:0 4px 12px var(--glow);}
+  .tag.blue{color:var(--accent2);border-color:var(--accent2);}
+  .tag.blue:hover{background:var(--glow2);border-color:var(--accent2);box-shadow:0 4px 12px var(--glow2);}
+  .tag.gold{color:var(--accent3);}
+
+  /* STORY TIMELINE */
+  .timeline{list-style:none;position:relative;padding-left:2.5rem;}
+  .timeline::before{content:'';position:absolute;left:0.85rem;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--accent),var(--accent2),var(--accent3));}
+  .timeline li{position:relative;margin-bottom:2rem;}
+  .timeline li::before{content:'';position:absolute;left:-1.8rem;top:0.4rem;width:12px;height:12px;border-radius:50%;background:var(--accent);border:2px solid var(--bg);box-shadow:0 0 10px var(--accent);}
+  .tl-label{font-family:'Orbitron',sans-serif;font-size:0.72rem;color:var(--accent2);letter-spacing:0.1em;margin-bottom:0.3rem;font-weight:700;}
+  .tl-title{font-weight:800;font-size:1rem;color:var(--text);margin-bottom:0.3rem;}
+  .tl-text{font-size:0.9rem;color:var(--sub);line-height:1.7;}
+
+  /* CONTENT SECTION */
+  .content-text{font-size:0.95rem;line-height:1.85;color:var(--text);}
+  .content-text p{margin-bottom:1rem;}
+  .content-text p:last-child{margin-bottom:0;}
+  .hl{color:var(--accent);font-weight:700;}
+  .hl2{color:var(--accent2);font-weight:700;}
+  .hl3{color:var(--accent3);font-weight:700;}
+
+  /* RULE BOX */
+  .rule-box{background:rgba(126,245,255,0.06);border:1px solid rgba(126,245,255,0.25);border-radius:16px;padding:1.2rem 1.5rem;display:flex;gap:1rem;align-items:flex-start;margin-top:1.2rem;}
+  .rule-icon{font-size:1.5rem;flex-shrink:0;}
+  .rule-text{font-size:0.9rem;color:var(--sub);line-height:1.6;}
+  .rule-text strong{color:var(--accent2);}
+
+  /* BEAR */
+  .bear-track{position:fixed;bottom:0;left:0;width:100%;z-index:50;pointer-events:none;height:80px;overflow:hidden;}
+  .ground-line{position:absolute;bottom:18px;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--accent),var(--accent2),var(--accent3),var(--accent),transparent);opacity:0.4;}
+  .bear{position:absolute;bottom:20px;animation:bearWalk 18s linear infinite;font-size:2rem;filter:drop-shadow(0 0 8px var(--accent));}
+  @keyframes bearWalk{
+    0%{left:-60px;transform:scaleX(1)}49%{left:calc(100% + 60px);transform:scaleX(1)}
+    50%{left:calc(100% + 60px);transform:scaleX(-1)}99%{left:-60px;transform:scaleX(-1)}
+    100%{left:-60px;transform:scaleX(1)}
+  }
+  .bear-inner{display:inline-block;animation:bearBounce 0.4s ease-in-out infinite alternate;}
+  @keyframes bearBounce{from{transform:translateY(0)}to{transform:translateY(-6px)}}
+
+  footer{position:relative;z-index:1;text-align:center;padding:2rem 1.5rem 5rem;color:var(--sub);font-size:0.82rem;}
+  footer span{color:var(--accent);}
+
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity 0.7s,transform 0.7s;}
+  .reveal.visible{opacity:1;transform:translateY(0);}
+
+  @media(max-width:600px){
+    nav{padding:0.7rem 1rem;}
+    .nav-links{gap:0.6rem;}
+    .nav-links a{font-size:0.78rem;padding:0.25rem 0.6rem;}
+    .profile-card{flex-direction:column;align-items:center;text-align:center;}
+    .tag-row{justify-content:center;}
+    main{padding:0 1rem 6rem;}
+  }
+</style>
+</head>
+<body>
+<div class="stars"></div>
+
+<nav>
+  <div class="nav-logo">✦ Raizza</div>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="aboutme.html" class="active">About</a>
+    <a href="struggle.html">Journey</a>
+    <button class="theme-btn" onclick="toggleTheme()" id="themeBtn">🌙</button>
+  </div>
+</nav>
+
+<div class="page-header">
+  <div class="page-tag">✦ The Creator Behind the Screen</div>
+  <h1 class="page-title">About Me</h1>
+  <p class="page-desc">Get to know Raizza — the Roblox dev, YouTuber, artist, and Philly girl living her best creative life ✨</p>
+</div>
+
+<main>
+
+  <!-- PROFILE CARD -->
+  <div class="panel reveal">
+    <div class="profile-card">
+      <div class="profile-img-wrap">
+        <div class="profile-ring">
+          <img src="raizza.png" alt="Raizza" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"/>
+          <div class="placeholder" style="display:none;">🌸</div>
+        </div>
+      </div>
+      <div class="profile-info">
+        <div class="profile-name">Raizza</div>
+        <div class="profile-aliases">ItsmeruiYea · Ate_Rai · Lazy_Rai 🎮</div>
+        <div class="profile-loc">📍 Philadelphia, Pennsylvania</div>
+        <div class="profile-bio">8th grader. Game dev. Content creator. Artist. I make Roblox games, YouTube videos, and a lot of memories. 💖</div>
+        <div class="tag-row">
+          <span class="tag">🎮 Roblox</span>
+          <span class="tag blue">🎥 YouTube</span>
+          <span class="tag gold">🎨 Art</span>
+          <span class="tag">✨ Philly</span>
+          <span class="tag blue">💪 Strong</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ABOUT ROBLOX / YT -->
+  <div class="reveal">
+    <div class="section-title">🎮 ItsmeruiYea — Roblox Creator</div>
+    <div class="divider"><span></span><span class="dot"></span><span></span></div>
+    <div class="panel">
+      <div class="content-text">
+        <p>On Roblox, I go by <span class="hl">ItsmeruiYea</span> — also known as <span class="hl3">Ate_Rai</span>. I'm a small but passionate game developer building worlds and experiences that I actually enjoy playing myself.</p>
+        <p>It's not always easy being a small dev, but the process of creating something from nothing and seeing people enjoy it? <span class="hl2">That feeling is everything.</span> I'm still growing and learning every day, and I'm proud of every step forward.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- YOUTUBE -->
+  <div class="reveal">
+    <div class="section-title">🎥 Lazy_Rai — YouTube Channel</div>
+    <div class="divider"><span></span><span class="dot"></span><span></span></div>
+    <div class="panel">
+      <div class="content-text">
+        <p>My YouTube channel <span class="hl">Lazy_Rai</span> is my creative playground. I make videos about <span class="hl3">trolling, horror, animation, and art</span> — basically whatever I'm feeling that day. My fans know I put real time and love into every video.</p>
+        <p>Editing one video can take me <span class="hl2">two full days</span> for a single hour-long upload. That's not lazy at all — that's dedication! The channel name is just part of my vibe. 😄</p>
+        <p>My old channel <span class="hl">Lazyxbuzzkillz</span> was terminated because I didn't have parental verification — a tough lesson learned. But I bounced back, rebuilt, and kept going. That's just who I am. 💪</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- TIMELINE -->
+  <div class="reveal">
+    <div class="section-title">✦ Creator Journey</div>
+    <div class="divider"><span></span><span class="dot"></span><span></span></div>
+    <div class="panel">
+      <ul class="timeline">
+        <li>
+          <div class="tl-label">CHAPTER 01</div>
+          <div class="tl-title">Got Started on Roblox 🎮</div>
+          <div class="tl-text">Discovered a love for building games and creating things. Became ItsmeruiYea and started carving out a space in the Roblox world.</div>
+        </li>
+        <li>
+          <div class="tl-label">CHAPTER 02</div>
+          <div class="tl-title">Launched YouTube as Lazyxbuzzkillz 🎥</div>
+          <div class="tl-text">Started making videos — trolling, horror, art, animations. Poured hours into editing. Grew a small but real audience that cared.</div>
+        </li>
+        <li>
+          <div class="tl-label">CHAPTER 03</div>
+          <div class="tl-title">Channel Got Terminated 😔</div>
+          <div class="tl-text">Lost the channel and Google account due to age/verification rules. Months of hard work gone. It hurt — but it didn't stop me.</div>
+        </li>
+        <li>
+          <div class="tl-label">CHAPTER 04</div>
+          <div class="tl-title">Rebuilt as Lazy_Rai 🌟</div>
+          <div class="tl-text">Started fresh. Same passion, same creativity, wiser approach. Also set a new rule: no collab requests unless done appropriately.</div>
+        </li>
+        <li>
+          <div class="tl-label">NOW</div>
+          <div class="tl-title">Still Creating, Still Growing ✨</div>
+          <div class="tl-text">8th grade, Philly, making content, building games, staying true to myself. The best chapters are still ahead.</div>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- SAFETY RULE -->
+  <div class="reveal">
+    <div class="panel">
+      <div class="section-title" style="margin-bottom:1rem;">📢 My Online Safety Rule</div>
+      <div class="content-text">
+        <p>After some experiences that taught me hard lessons, I put a firm rule in place for my channels and platforms:</p>
+      </div>
+      <div class="rule-box">
+        <div class="rule-icon">🚫</div>
+        <div class="rule-text"><strong>No collab requests unless you approach me appropriately.</strong> I'm here to create and have fun — not to deal with disrespect or anything that makes me uncomfortable. Stay kind, stay real. That's the only way in.</div>
+      </div>
+      <div class="rule-box" style="margin-top:0.8rem; background:rgba(255,126,245,0.06); border-color:rgba(255,126,245,0.25);">
+        <div class="rule-icon">💖</div>
+        <div class="rule-text"><strong>Reminder:</strong> Be careful on social media and online dating. You don't always know who you're talking to. Stay safe, trust your gut, and protect your peace.</div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer>Made with <span>💖</span> for Raizza &nbsp;·&nbsp; Philadelphia, PA &nbsp;·&nbsp; <span>✦ Stay shining ✦</span></footer>
+
+<div class="bear-track">
+  <div class="ground-line"></div>
+  <div class="bear"><span class="bear-inner">🐻</span></div>
+</div>
+
+<script>
+  function toggleTheme(){
+    const h=document.documentElement,b=document.getElementById('themeBtn');
+    const d=h.getAttribute('data-theme')==='dark';
+    h.setAttribute('data-theme',d?'light':'dark');
+    b.textContent=d?'🌙':'☀️';
+    localStorage.setItem('theme',d?'light':'dark');
+  }
+  const s=localStorage.getItem('theme')||'dark';
+  document.documentElement.setAttribute('data-theme',s);
+  document.getElementById('themeBtn').textContent=s==='dark'?'☀️':'🌙';
+
+  const obs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible');})},{threshold:0.1});
+  document.querySelectorAll('.reveal').forEach(r=>obs.observe(r));
+</script>
+</body>
+</html>

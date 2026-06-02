@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>My Journey ✦ Raizza</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Nunito:wght@400;600;700;800&family=Pacifico&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#090914;
+  --bg2:#12122a;
+  --card:#1a1a35;
+  --border:rgba(255,255,255,.12);
+
+  --text:#ffffff;
+  --sub:#d7d7f0;
+
+  --accent:#ff7ef5;
+  --accent2:#7ef5ff;
+  --accent3:#ffe07e;
+
+  --glow:rgba(255,126,245,.35);
+  --glow2:rgba(126,245,255,.25);
+
+  --nav-bg:rgba(9,9,20,.95);
+}
+
+[data-theme="light"]{
+  --bg:#f7f0ff;
+  --bg2:#ffffff;
+  --card:#ffffff;
+  --border:rgba(0,0,0,.08);
+
+  --text:#1a1a1a;
+  --sub:#555;
+
+  --accent:#c030d0;
+  --accent2:#00b4cc;
+  --accent3:#e09000;
+
+  --glow:rgba(200,50,220,.15);
+  --glow2:rgba(0,180,200,.15);
+
+  --nav-bg:rgba(255,255,255,.95);
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  font-family:'Nunito',sans-serif;
+  background:linear-gradient(180deg,var(--bg),var(--bg2));
+  color:var(--text);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* Stars */
+
+.stars{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+  opacity:.7;
+}
+
+.stars::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(circle at 20% 20%,rgba(255,255,255,.9) 1px,transparent 2px),
+    radial-gradient(circle at 70% 30%,rgba(255,255,255,.8) 1px,transparent 2px),
+    radial-gradient(circle at 30% 70%,rgba(255,255,255,.7) 1px,transparent 2px),
+    radial-gradient(circle at 80% 80%,rgba(255,255,255,.8) 1px,transparent 2px);
+}
+
+/* NAV */
+
+nav{
+  position:fixed;
+  top:0;
+  left:0;
+  right:0;
+  z-index:100;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+
+  padding:1rem 2rem;
+
+  background:var(--nav-bg);
+  backdrop-filter:blur(15px);
+
+  border-bottom:1px solid var(--border);
+}
+
+.nav-logo{
+  font-family:'Pacifico',cursive;
+  font-size:1.5rem;
+  color:var(--accent);
+}
+
+.nav-links{
+  display:flex;
+  gap:1rem;
+  align-items:center;
+}
+
+.nav-links a{
+  color:var(--sub);
+  text-decoration:none;
+  font-weight:700;
+  transition:.3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active{
+  color:var(--accent);
+}
+
+.theme-btn{
+  width:40px;
+  height:40px;
+  border-radius:50%;
+  border:2px solid var(--accent);
+  background:none;
+  color:var(--accent);
+  cursor:pointer;
+}
+
+/* HEADER */
+
+.page-header{
+  position:relative;
+  z-index:1;
+  text-align:center;
+  padding:8rem 1rem 3rem;
+}
+
+.page-tag{
+  display:inline-block;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:999px;
+  padding:.5rem 1rem;
+  color:var(--accent3);
+  margin-bottom:1rem;
+}
+
+.page-title{
+  font-family:'Orbitron',sans-serif;
+  font-size:clamp(2.5rem,8vw,4rem);
+  color:white;
+  margin-bottom:.8rem;
+}
+
+.page-desc{
+  max-width:600px;
+  margin:auto;
+  color:var(--sub);
+  line-height:1.8;
+}
+
+/* MAIN */
+
+main{
+  position:relative;
+  z-index:1;
+  max-width:900px;
+  margin:auto;
+  padding:0 1rem 5rem;
+}
+
+/* COMMON CARDS */
+
+.quote-banner,
+.tl-card,
+.lesson-card,
+.glow-box{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:20px;
+  box-shadow:0 10px 25px rgba(0,0,0,.25);
+}
+
+/* QUOTE */
+
+.quote-banner{
+  padding:2rem;
+  text-align:center;
+  margin-bottom:3rem;
+}
+
+.quote-text{
+  font-size:1.3rem;
+  color:var(--accent);
+  line-height:1.8;
+}
+
+.quote-attr{
+  color:var(--sub);
+  margin-top:.5rem;
+}
+
+/* TITLES */
+
+.section-title{
+  font-family:'Orbitron',sans-serif;
+  color:var(--accent);
+  margin-bottom:.5rem;
+}
+
+.divider{
+  margin-bottom:2rem;
+}
+
+/* TIMELINE */
+
+.timeline-wrap{
+  position:relative;
+  padding-left:3rem;
+}
+
+.timeline-wrap::before{
+  content:"";
+  position:absolute;
+  left:1rem;
+  top:0;
+  bottom:0;
+  width:3px;
+  background:linear-gradient(var(--accent3),var(--accent),var(--accent2));
+}
+
+.tl-entry{
+  position:relative;
+  margin-bottom:2rem;
+}
+
+.tl-dot{
+  position:absolute;
+  left:-2rem;
+  top:1.2rem;
+
+  width:15px;
+  height:15px;
+
+  border-radius:50%;
+  background:var(--accent);
+}
+
+.tl-dot.hard{
+  background:var(--accent3);
+}
+
+.tl-dot.good{
+  background:var(--accent2);
+}
+
+.tl-card{
+  padding:1.5rem;
+}
+
+.tl-date{
+  color:var(--accent2);
+  font-size:.8rem;
+  font-weight:700;
+}
+
+.tl-heading{
+  color:var(--text);
+  font-size:1.15rem;
+  font-weight:800;
+  margin:.5rem 0;
+}
+
+.tl-body{
+  color:var(--sub);
+  line-height:1.8;
+}
+
+.hl{color:var(--accent);}
+.hl2{color:var(--accent2);}
+.hl3{color:var(--accent3);}
+
+/* LESSONS */
+
+.lessons{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:1rem;
+}
+
+.lesson-card{
+  padding:1.5rem;
+  text-align:center;
+}
+
+.lesson-icon{
+  font-size:2rem;
+  margin-bottom:.7rem;
+}
+
+.lesson-title{
+  color:var(--accent);
+  font-weight:800;
+  margin-bottom:.5rem;
+}
+
+.lesson-text{
+  color:var(--sub);
+  line-height:1.7;
+}
+
+/* GLOW BOX */
+
+.glow-box{
+  padding:2rem;
+  text-align:center;
+}
+
+.glow-box-text{
+  color:var(--text);
+  line-height:1.9;
+}
+
+/* FOOTER */
+
+footer{
+  text-align:center;
+  color:var(--sub);
+  padding:2rem;
+}
+
+footer span{
+  color:var(--accent);
+}
+
+/* IMPORTANT FIX */
+
+.reveal{
+  opacity:1;
+  transform:none;
+}
+
+.reveal.visible{
+  opacity:1;
+  transform:none;
+}
+
+/* MOBILE */
+
+@media(max-width:600px){
+
+  nav{
+    padding:.8rem 1rem;
+  }
+
+  .nav-links{
+    gap:.5rem;
+  }
+
+  .timeline-wrap{
+    padding-left:2rem;
+  }
+
+  .tl-dot{
+    left:-1.3rem;
+  }
+}
+</style>
+</head>
+<body>
+<div class="stars"></div>
+
+<nav>
+  <div class="nav-logo">✦ Raizza</div>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="aboutme.html">About</a>
+    <a href="struggle.html" class="active">Journey</a>
+    <button class="theme-btn" onclick="toggleTheme()" id="themeBtn">🌙</button>
+  </div>
+</nav>
+
+<div class="page-header">
+  <div class="page-tag">🌱 Growth Through Pain</div>
+  <h1 class="page-title">My Journey</h1>
+  <p class="page-desc">This is Raizza's real story — the hard parts, the lessons, and how she came out stronger on the other side. 💖</p>
+</div>
+
+<main>
+
+  <!-- QUOTE -->
+  <div class="quote-banner reveal">
+    <div class="quote-text">"I didn't know I would come through all of this — but I did. And I'm still going." 🌸</div>
+    <div class="quote-attr">— Raizza, Philadelphia</div>
+  </div>
+
+  <!-- TIMELINE -->
+  <div class="reveal">
+    <div class="section-title">✦ The Full Story</div>
+    <div class="divider"><span></span><span class="dot"></span><span></span></div>
+
+    <div class="timeline-wrap">
+
+      <div class="tl-entry">
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-meta">
+            <span class="tl-emoji">🌱</span>
+            <span class="tl-date">THE BEGINNING</span>
+          </div>
+          <div class="tl-heading">Making Wrong Choices at 13</div>
+          <div class="tl-body">At 13, I made choices I wasn't proud of. Life started to feel heavy — like I was always struggling, always carrying something. I didn't know it yet, but these moments were the start of something that would make me stronger.</div>
+        </div>
+      </div>
+
+      <div class="tl-entry">
+        <div class="tl-dot hard"></div>
+        <div class="tl-card hard-card">
+          <div class="tl-meta">
+            <span class="tl-emoji">😔</span>
+            <span class="tl-date">BULLYING ERA</span>
+          </div>
+          <div class="tl-heading">Being Called Names & Bullied</div>
+          <div class="tl-body">At school and online — <span class="hl">Discord</span>, <span class="hl2">Roblox</span> — people would make fun of me and call me names I never wanted to hear. It hurt every single time. Being made fun of for just existing is something nobody should ever have to go through.</div>
+        </div>
+      </div>
+
+      <div class="tl-entry">
+        <div class="tl-dot hard"></div>
+        <div class="tl-card hard-card">
+          <div class="tl-meta">
+            <span class="tl-emoji">💔</span>
+            <span class="tl-date">APRIL 7</span>
+          </div>
+          <div class="tl-heading">The Jimbo Situation</div>
+          <div class="tl-body">A guy named <span class="hl3">Jimbo</span> on Discord confessed his feelings for me. I said yes because I didn't want to hurt him — not really for the right reasons. Things seemed okay at first, but then he started acting like he was cheating, called me <span class="hl">"childish"</span>, and I found out later he'd been asking inappropriate things from others too. It left me feeling confused, guilty, and kind of empty.</div>
+        </div>
+      </div>
+
+      <div class="tl-entry">
+        <div class="tl-dot hard"></div>
+        <div class="tl-card hard-card">
+          <div class="tl-meta">
+            <span class="tl-emoji">🏥</span>
+            <span class="tl-date">SAME YEAR</span>
+          </div>
+          <div class="tl-heading">Dad's Surgery</div>
+          <div class="tl-body">While all of this was happening quietly inside me, my dad had to go to the hospital for a rib infection. My whole family — <span class="hl2">Mom, my two younger siblings, and me</span> — cried and prayed. We were terrified. Then a miracle: he recovered and came home. 🙏 Seeing my family's love and strength during that time meant everything to me.</div>
+        </div>
+      </div>
+
+      <div class="tl-entry">
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-meta">
+            <span class="tl-emoji">😰</span>
+            <span class="tl-date">AFTER DAD CAME HOME</span>
+          </div>
+          <div class="tl-heading">Carrying Guilt Alone</div>
+          <div class="tl-body">I had guilt sitting heavy in my stomach over the secret relationship. I wanted so badly to tell my parents, but I was scared. I kept it in for a while — until I couldn't anymore. I finally confessed, and they were stressed. They told me: <span class="hl3">no dating until I'm 18.</span> It was hard to hear, but honestly? They were just trying to protect me.</div>
+        </div>
+      </div>
+
+      <div class="tl-entry">
+        <div class="tl-dot hard"></div>
+        <div class="tl-card hard-card">
+          <div class="tl-meta">
+            <span class="tl-emoji">😡</span>
+            <span class="tl-date">OCTOBER 10</span>
+          </div>
+          <div class="tl-heading">More Pointing & Name-Calling</div>
+          <div class="tl-body">Even after everything, it continued at school. People pointing at me, calling me names. I was offended and hurt. I told my best friend <span class="hl2">Cael</span> after school — having someone who actually listened made a difference. Real friends show up when it counts.</div>
+        </div>
+      </div>
+
+      <div class="tl-entry">
+        <div class="tl-dot good"></div>
+        <div class="tl-card good-card">
+          <div class="tl-meta">
+            <span class="tl-emoji">✨</span>
+            <span class="tl-date">THE TURN</span>
+          </div>
+          <div class="tl-heading">Letting Go & Moving Forward</div>
+          <div class="tl-body">I made a decision: <span class="hl2">forget the ex, forget the bad memories, stop looking back.</span> I stopped struggling against my own life and started living it. I kept being myself — the creator, the gamer, the artist — and stopped letting the past define me.</div>
+        </div>
+      </div>
+
+      <div class="tl-entry">
+        <div class="tl-dot good"></div>
+        <div class="tl-card good-card">
+          <div class="tl-meta">
+            <span class="tl-emoji">🌸</span>
+            <span class="tl-date">NOW</span>
+          </div>
+          <div class="tl-heading">Still Standing. Still Shining.</div>
+          <div class="tl-body">I'm still going. Still making content, still building in Roblox, still learning. I hope <span class="hl">God forgives me</span> for the mistakes I made, and I believe He does. Every hard chapter shaped me into who I am today — and I'm <span class="hl3">proud of that girl.</span> 💖</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- LESSONS -->
+  <div class="reveal" style="margin-top:3rem;">
+    <div class="section-title">💡 What I Learned</div>
+    <div class="divider"><span></span><span class="dot"></span><span></span></div>
+    <div class="lessons">
+      <div class="lesson-card">
+        <div class="lesson-icon">🛡️</div>
+        <div class="lesson-title">Online Safety</div>
+        <div class="lesson-text">You don't always know who's on the other side of the screen. Trust carefully. Protect your peace and your heart.</div>
+      </div>
+      <div class="lesson-card">
+        <div class="lesson-icon">💬</div>
+        <div class="lesson-title">Talk to Someone</div>
+        <div class="lesson-text">Carrying guilt and pain alone makes it heavier. Find a trusted person — a friend, family member — and let it out.</div>
+      </div>
+      <div class="lesson-card">
+        <div class="lesson-icon">🌱</div>
+        <div class="lesson-title">You Can Move On</div>
+        <div class="lesson-text">The past doesn't have to follow you everywhere. You get to decide when you're done letting it hold you back.</div>
+      </div>
+      <div class="lesson-card">
+        <div class="lesson-icon">💖</div>
+        <div class="lesson-title">Family Loves You</div>
+        <div class="lesson-text">Even when they're strict, even when they're scared — your family's love is real. Let them in. They want to protect you.</div>
+      </div>
+      <div class="lesson-card">
+        <div class="lesson-icon">✨</div>
+        <div class="lesson-title">Stay True to You</div>
+        <div class="lesson-text">No matter how many people call you names or try to make you feel small — your worth isn't up for a vote.</div>
+      </div>
+      <div class="lesson-card">
+        <div class="lesson-icon">🙏</div>
+        <div class="lesson-title">Faith Carries You</div>
+        <div class="lesson-text">Prayer and faith helped her family through the darkest night. When everything else feels uncertain, hold onto hope.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CLOSING -->
+  <div class="glow-box reveal" style="margin-top:3rem;">
+    <div class="glow-box-text">
+      <p>If you're going through something hard right now — <span class="hl">bullying, bad relationships, family worries, guilt</span> — just know that Raizza has been there too.</p>
+      <p style="margin-top:1rem;">She came out the other side <span class="hl3">stronger, wiser, and still shining.</span> And so will you. 🌸</p>
+      <p style="margin-top:1rem; font-family:'Pacifico',cursive; font-size:1.1rem; color:var(--accent2);">"Don't look back. You're not going that way." ✦</p>
+    </div>
+  </div>
+
+</main>
+
+<footer>Made with <span>💖</span> for Raizza &nbsp;·&nbsp; Philadelphia, PA &nbsp;·&nbsp; <span>✦ Stay shining ✦</span></footer>
+
+<div class="bear-track">
+  <div class="ground-line"></div>
+  <div class="bear"><span class="bear-inner">🐻</span></div>
+</div>
+
+<script>
+  function toggleTheme(){
+    const h=document.documentElement,b=document.getElementById('themeBtn');
+    const d=h.getAttribute('data-theme')==='dark';
+    h.setAttribute('data-theme',d?'ligh
